@@ -1,144 +1,50 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f2c59">
-  <title>캡컷 수업 진행 체크리스트</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 235px; }
-    body { margin: 0; background: #f3f6fb; color: #172b49; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.65; }
-    button, input { font: inherit; }
-    button, a, input { -webkit-tap-highlight-color: transparent; }
-    a { color: #2563eb; }
-    .dashboard { position: sticky; top: 0; z-index: 2; background: #0f2c59; color: white; padding: 16px max(16px, calc((100% - 700px) / 2)); box-shadow: 0 3px 14px #0f2c5922; }
-    .topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    h1 { font-size: 1.15rem; line-height: 1.4; margin: 0; }
-    .back { color: #d4e5ff; font-size: .875rem; white-space: nowrap; text-underline-offset: 3px; padding: 6px 0; }
-    .counts { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; }
-    .counts strong { font-size: 1.5rem; }
-    .counts span { color: #d4e5ff; font-size: .9rem; }
-    progress { display: block; width: 100%; height: 8px; margin: 8px 0 14px; border: 0; border-radius: 10px; overflow: hidden; background: #365279; accent-color: #72dcca; }
-    progress::-webkit-progress-bar { background: #365279; }
-    progress::-webkit-progress-value { background: #72dcca; }
-    progress::-moz-progress-bar { background: #72dcca; }
-    .tools { display: flex; gap: 8px; }
-    button { min-height: 44px; border-radius: 9px; padding: 8px 12px; border: 1px solid #a6bddd; cursor: pointer; font-weight: 650; }
-    #next { flex: 1; background: #fff; color: #0f2c59; border-color: #fff; }
-    #remaining { background: transparent; color: #fff; }
-    #remaining[aria-pressed="true"] { background: #284e7e; border-color: #fff; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #f59e0b; outline-offset: 4px; }
-    main { max-width: 732px; margin: 0 auto; padding: 20px 16px 48px; }
-    .intro { margin: 0 0 16px; font-size: .9rem; color: #52637c; }
-    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    li { background: #fff; border: 1px solid #dce3ef; border-radius: 12px; overflow: hidden; }
-    li.current { border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb; }
-    label { display: flex; align-items: flex-start; gap: 12px; padding: 17px 15px; cursor: pointer; }
-    input[type="checkbox"] { width: 25px; height: 25px; margin: 2px 0 0; flex-shrink: 0; accent-color: #167766; cursor: pointer; }
-    .content { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-    .number { display: block; color: #2563eb; font-size: .875rem; font-weight: 750; margin-bottom: 4px; }
-    .done { background: #edf6f3; border-color: #c5ded5; }
-    .done .number { color: #167766; }
-    .done .task { color: #5f706a; }
-    [hidden] { display: none !important; }
-    #empty { padding: 30px 12px; text-align: center; color: #167766; font-weight: 700; }
-    .save-note { font-size: .875rem; color: #52637c; margin: 20px 0 12px; }
-    #storage-warning { color: #9a3412; background: #fff1df; padding: 12px; border-radius: 8px; }
-    details { margin-top: 20px; color: #52637c; font-size: .875rem; }
-    summary { cursor: pointer; padding: 8px 0; }
-    #reset { background: #fff; border-color: #dfc7c7; color: #a32929; margin-top: 8px; }
-    @media (max-width: 350px) { h1 { font-size: 1rem; } label { padding: 15px 12px; gap: 10px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>수업 순서</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #182b45; background: #fff; font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; }
+main { width: 100%; max-width: 520px; margin: auto; padding: 8px 12px 12px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+h1 { font-size: 1rem; margin: 0; }
+a { color: #66758a; font-size: .875rem; text-decoration: none; padding: 4px 0; }
+ol { margin: 0; padding-left: 1.8rem; }
+li { padding-left: .15rem; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+li::marker { color: #687a91; font-size: .9em; font-variant-numeric: tabular-nums; }
+@media (max-width: 350px) { body { font-size: 14px; } main { padding-inline: 8px; } }
+</style>
 </head>
-<body>
-  <header class="dashboard">
-    <div class="topline"><h1>수업 진행 체크리스트</h1><a class="back" href="index.html">교재 보기</a></div>
-    <div class="counts" role="status" aria-live="polite"><strong id="count">0 / 24</strong><span id="status">완료 · 남은 순서 24개</span></div>
-    <progress id="progress" value="0" max="24" aria-label="수업 진행률"></progress>
-    <div class="tools"><button id="next" type="button">다음 순서 보기</button><button id="remaining" type="button" aria-pressed="false">남은 것만</button></div>
-  </header>
-  <main>
-    <p class="intro">학교홍보동영상 만들기 · 교가 1분<br>끝낸 순서를 누르면 체크됩니다. 다시 누르면 해제됩니다.</p>
-    <ol id="steps">
-      <li><label><input type="checkbox" data-step="login"><span class="content"><span class="number">01</span><span class="task">캡컷 로그인</span></span></label></li>
-      <li><label><input type="checkbox" data-step="qr"><span class="content"><span class="number">02</span><span class="task">QR코드 스캔 → 수업자료 사이트 접속</span></span></label></li>
-      <li><label><input type="checkbox" data-step="materials"><span class="content"><span class="number">03</span><span class="task">실습자료 다운로드 → 압축 해제 → 영상·교가 확인</span></span></label></li>
-      <li><label><input type="checkbox" data-step="free"><span class="content"><span class="number">04</span><span class="task">다이아몬드·PRO·무료 체험 사용 금지 안내</span></span></label></li>
-      <li><label><input type="checkbox" data-step="ending"><span class="content"><span class="number">05</span><span class="task">기본 엔딩 자동 추가 끄기(<strong>[나] → 설정</strong>)</span></span></label></li>
-      <li><label><input type="checkbox" data-step="goal"><span class="content"><span class="number">06</span><span class="task">오늘의 목표 안내: <strong>1분짜리 교가를 배경음악으로 학교홍보동영상 만들기</strong></span></span></label></li>
-      <li><label><input type="checkbox" data-step="plan"><span class="content"><span class="number">07</span><span class="task">영상 제작의 두 가지 길(기획 후 촬영 / 기존 자료 활용) → 홍보할 내용과 장면 순서 구상</span></span></label></li>
-      <li><label><input type="checkbox" data-step="import"><span class="content"><span class="number">08</span><span class="task"><strong>[+ 새 동영상] → 실습 영상 불러오기 → 타임라인에서 두 손가락으로 축소·확대</strong> → 필요 시 남은 엔딩 삭제</span></span></label></li>
-      <li><label><input type="checkbox" data-step="quality"><span class="content"><span class="number">09</span><span class="task">AI UHD 끄기 → 720p → 30fps → 광학 흐름 끄기</span></span></label></li>
-      <li><label><input type="checkbox" data-step="controls"><span class="content"><span class="number">10</span><span class="task">기본 조작: 선택·선택 해제·기준선 이동·실행 취소</span></span></label></li>
-      <li><label><input type="checkbox" data-step="song"><span class="content"><span class="number">11</span><span class="task">교가 불러오기 → 전체 길이 1분 확인 → 교가의 볼륨 조절 → 페이드인·페이드아웃</span></span></label></li>
-      <li><label><input type="checkbox" data-step="cut"><span class="content"><span class="number">12</span><span class="task"><strong>컷 편집</strong>: 기준선 → 선택 → 분할 → 불필요한 조각 삭제</span></span></label></li>
-      <li><label><input type="checkbox" data-step="reorder"><span class="content"><span class="number">13</span><span class="task"><strong>클립 순서 바꾸기</strong> → 홍보 내용의 흐름 확인</span></span></label></li>
-      <li><label><input type="checkbox" data-step="filming"><span class="content"><span class="number">14</span><span class="task">추가 촬영 장면 결정 → 촬영법 안내 → <strong>쉬는 시간 촬영</strong></span></span></label></li>
-      <li><label><input type="checkbox" data-step="new-clips"><span class="content"><span class="number">15</span><span class="task">촬영 영상 불러오기 → 순서 정리 → 자르기(컷편집) → <strong>최종 영상 길이를 교가 1분에 맞추기</strong></span></span></label></li>
-      <li><label><input type="checkbox" data-step="caption"><span class="content"><span class="number">16</span><span class="task">첫 제목·자막 만들기 → 글꼴·크기·색·획·위치·표시 시간 설정</span></span></label></li>
-      <li><label><input type="checkbox" data-step="duplicate"><span class="content"><span class="number">17</span><span class="task">자막 복제 → 내용과 표시 시간 변경</span></span></label></li>
-      <li><label><input type="checkbox" data-step="transition"><span class="content"><span class="number">18</span><span class="task">장면 전환 선택 → 시간 조절 → <strong>일괄 적용 → 필요하면 개별 적용</strong></span></span></label></li>
-      <li><label><input type="checkbox" data-step="review"><span class="content"><span class="number">19</span><span class="task">전체 재생 → 자막·장면·소리·영상과 교가의 끝 점검</span></span></label></li>
-      <li><label><input type="checkbox" data-step="export"><span class="content"><span class="number">20</span><span class="task">AI UHD·720p·30fps·광학 흐름 재확인 → 내보내기</span></span></label></li>
-      <li><label><input type="checkbox" data-step="rename"><span class="content"><span class="number">21</span><span class="task">저장된 영상 재생 확인 → <strong>[내 파일]의 [동영상] 탭에서 찾아 학번으로 파일 이름 변경</strong></span></span></label></li>
-      <li><label><input type="checkbox" data-step="folder"><span class="content"><span class="number">22</span><span class="task">수업자료 사이트에서 제출 폴더 열기 → Google 로그인 확인</span></span></label></li>
-      <li><label><input type="checkbox" data-step="upload"><span class="content"><span class="number">23</span><span class="task">제출 주의사항 안내 → 업로드 → 자기 파일 확인</span></span></label></li>
-      <li><label><input type="checkbox" data-step="watch"><span class="content"><span class="number">24</span><span class="task">작품 감상</span></span></label></li>
-    </ol>
-    <p id="empty" hidden>모든 순서를 완료했습니다!</p>
-    <p class="save-note">체크 상태는 이 기기의 브라우저에 자동 저장됩니다.</p>
-    <p id="storage-warning" hidden>이 브라우저에서는 체크 상태를 저장할 수 없습니다. 페이지를 닫으면 체크가 사라질 수 있습니다.</p>
-    <details><summary>다음 수업 준비</summary><button type="button" id="reset">모든 체크 초기화</button></details>
-    <noscript>체크 상태 저장과 진행률 표시를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
-  </main>
-  <script>
-    (() => {
-      const key = 'capcut-teacher-lesson-checklist-v1';
-      const checks = [...document.querySelectorAll('[data-step]')];
-      const remaining = document.getElementById('remaining');
-      let remainingOnly = false;
-      try {
-        const saved = JSON.parse(localStorage.getItem(key) || '[]');
-        if (Array.isArray(saved)) checks.forEach(input => { input.checked = saved.includes(input.dataset.step); });
-      } catch { document.getElementById('storage-warning').hidden = false; }
-      function save() {
-        try { localStorage.setItem(key, JSON.stringify(checks.filter(input => input.checked).map(input => input.dataset.step))); }
-        catch { document.getElementById('storage-warning').hidden = false; }
-      }
-      function render() {
-        const completed = checks.filter(input => input.checked).length;
-        const next = checks.find(input => !input.checked);
-        document.getElementById('count').textContent = `${completed} / ${checks.length}`;
-        document.getElementById('status').textContent = `완료 · 남은 순서 ${checks.length - completed}개`;
-        document.getElementById('progress').value = completed;
-        checks.forEach(input => {
-          const row = input.closest('li');
-          row.classList.toggle('done', input.checked);
-          row.classList.toggle('current', input === next);
-          row.hidden = remainingOnly && input.checked;
-        });
-        document.getElementById('empty').hidden = completed !== checks.length;
-        remaining.setAttribute('aria-pressed', String(remainingOnly));
-        remaining.textContent = remainingOnly ? '전체 보기' : '남은 것만';
-        document.getElementById('next').disabled = !next;
-      }
-      checks.forEach(input => input.addEventListener('change', () => { save(); render(); }));
-      remaining.addEventListener('click', () => { remainingOnly = !remainingOnly; render(); });
-      document.getElementById('next').addEventListener('click', () => {
-        const next = checks.find(input => !input.checked);
-        if (!next) return;
-        next.closest('li').scrollIntoView({ block: 'start', behavior: 'instant' });
-        next.focus({ preventScroll: true });
-      });
-      document.getElementById('reset').addEventListener('click', () => {
-        if (!window.confirm('모든 체크를 지우고 처음부터 시작할까요?')) return;
-        checks.forEach(input => { input.checked = false; });
-        save(); render();
-      });
-      render();
-    })();
-  </script>
-</body>
+<body><main>
+<header><h1>수업 순서</h1><a href="index.html">교재</a></header>
+<ol>
+<li>캡컷 로그인</li>
+<li>QR → 수업자료 접속</li>
+<li>자료 받기 → 압축 풀기</li>
+<li>다이아몬드·PRO·무료 체험 금지</li>
+<li>[나] → 기본 엔딩 끄기</li>
+<li>목표: 교가 1분 학교홍보영상</li>
+<li>제작 두 방법 → 장면 구상</li>
+<li>새 동영상·영상 추가·두 손가락 줌</li>
+<li>AI UHD 끔·720p·30fps·광학 끔</li>
+<li>선택/해제·기준선·취소·엔딩 삭제</li>
+<li>교가 1분·볼륨·페이드 인/아웃</li>
+<li><strong>컷 편집</strong>: 기준선·선택·분할·삭제</li>
+<li><strong>클립 순서 바꾸기</strong> → 흐름 확인</li>
+<li>촬영 계획·촬영법 → 쉬는 시간</li>
+<li>촬영분 순서·컷 → 전체 1분</li>
+<li>첫 자막: 모양·위치·표시 시간</li>
+<li>자막 복제 → 내용·시간 변경</li>
+<li>전환: 시간·일괄 → 필요 시 개별</li>
+<li>전체 재생: 자막·장면·소리·끝</li>
+<li>출력 설정 재확인 → 내보내기</li>
+<li>재생 확인·동영상 탭·학번 변경</li>
+<li>제출 폴더 → Google 로그인</li>
+<li>제출 주의 → 업로드·파일 확인</li>
+<li>작품 감상</li>
+</ol>
+</main></body>
 </html>
