@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7fb">
+<title>초급자용 수업 순서 | 캡컷 영상 편집 기초</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #18324b;
+  --muted: #64778a;
+  --line: #e4ebf2;
+  --paper: #ffffff;
+  --bg: #f3f7fb;
+}
+* { box-sizing: border-box; }
+html { min-width: 280px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+main {
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 17px 18px 15px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(130deg, #164f78, #267ca1 65%, #43a6ae);
+  box-shadow: 0 5px 15px #143d5b20;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  right: -35px;
+  top: -57px;
+  border: 16px solid #ffffff20;
+  border-radius: 50%;
+}
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+h1 { margin: 0; font-size: 1.22rem; letter-spacing: -.03em; }
+.count {
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid #ffffff60;
+  border-radius: 999px;
+  background: #ffffff18;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.hero p { position: relative; z-index: 1; margin: 6px 0 0; color: #e5f4fa; font-size: .82rem; }
+a.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 11px 3px;
+  color: #526b80;
+  font-size: .83rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+a.back::before { content: "‹"; font-size: 1.25rem; line-height: .8; }
+.phase {
+  --accent: #25849b;
+  --soft: #e8f5f7;
+  margin: 0 0 11px;
+  padding: 11px 10px 8px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 2px 7px #18324b08;
+}
+.phase--setup { --accent: #735cc4; --soft: #f0edfb; }
+.phase--edit { --accent: #2875b9; --soft: #eaf3fb; }
+.phase--finish { --accent: #358360; --soft: #edf7f1; }
+.phase-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 7px;
+}
+.phase-num {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--soft);
+  font-size: .72rem;
+  font-weight: 800;
+}
+.phase-title { min-width: 0; margin: 0; font-size: .95rem; font-weight: 800; }
+.phase-en { margin-left: auto; color: var(--muted); font-size: .62rem; font-weight: 750; letter-spacing: .08em; }
+ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+li {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 6px 7px;
+  border-radius: 9px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+.num {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--soft);
+  font-size: .72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.step-text { min-width: 0; padding-top: 1px; }
+.step-text strong { color: #132c43; font-weight: 800; }
+.step-note { display: block; margin-top: 2px; color: #566b7e; font-size: .78rem; }
+.phase--edit li:first-child { background: #f0f7fd; }
+.phase--edit li:first-child .num { color: white; background: var(--accent); }
+@media (max-width: 360px) {
+  body { font-size: 14px; }
+  main { padding: 10px 9px 18px; }
+  .hero { padding: 14px 14px 12px; }
+  .phase { padding: 9px 8px 7px; }
+  li { grid-template-columns: 23px minmax(0, 1fr); gap: 7px; padding: 5px 6px; }
+  .num { width: 22px; height: 22px; }
+}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="beginner.html">초급자용 교재로 돌아가기</a>
+<header class="hero">
+  <div class="hero-top"><h1>초급자용 수업 순서</h1><span class="count">총 25단계</span></div>
+  <p>80분(40분 × 2차시) · 일상·여행·가족 등 나만의 개인 영상 완성하기</p>
+</header>
+
+<section class="phase phase--prep" aria-labelledby="phase-prep">
+  <div class="phase-head"><span class="phase-num">01</span><h2 class="phase-title" id="phase-prep">자료 준비</h2><span class="phase-en">GET READY</span></div>
+  <ol start="1">
+    <li><span class="num" aria-hidden="true">1</span><span class="step-text"><strong>QR 또는 교재 링크</strong>로 초급자용 수업자료 접속</span></li>
+    <li><span class="num" aria-hidden="true">2</span><span class="step-text"><strong>실습자료 ZIP 다운로드</strong> → 강사가 안내한 자료 위치 이용</span></li>
+    <li><span class="num" aria-hidden="true">3</span><span class="step-text"><strong>다운로드 중 목표·제작 2가지 방법 살펴보기</strong><span class="step-note">직접 촬영한 자료 모아 기획·편집하기 / 제공된 영상·사진·음악을 살펴보고 기획한 뒤 필요한 장면을 더 촬영해 편집하기</span></span></li>
+    <li><span class="num" aria-hidden="true">4</span><span class="step-text">다운로드 완료 확인</span></li>
+    <li><span class="num" aria-hidden="true">5</span><span class="step-text"><strong>압축 풀기</strong> → 영상과 별도 연습용 배경음악 파일 확인<span class="step-note">실제 파일명·자료 폴더명은 파일 앱이나 강사 안내에서 확인</span></span></li>
+  </ol>
+</section>
+
+<section class="phase phase--setup" aria-labelledby="phase-setup">
+  <div class="phase-head"><span class="phase-num">02</span><h2 class="phase-title" id="phase-setup">CapCut 시작 · 1차시 40분</h2><span class="phase-en">SET UP</span></div>
+  <ol start="6">
+    <li><span class="num" aria-hidden="true">6</span><span class="step-text">CapCut 설치·실행 → 로그인·사진 및 동영상 접근 권한 허용</span></li>
+    <li><span class="num" aria-hidden="true">7</span><span class="step-text"><strong>[새 프로젝트]</strong> → 준비한 <strong>영상 먼저 불러오기</strong><span class="step-note">미디어가 보이지 않으면 CapCut 폴더 메뉴에서 압축을 푼 자료 폴더 선택. 음악은 나중에 오디오 메뉴에서 추가</span></span></li>
+    <li><span class="num" aria-hidden="true">8</span><span class="step-text"><strong>Pro·무료 체험 기능 피하기</strong> → 기본 엔딩 끄기·이미 붙은 엔딩 삭제</span></li>
+    <li><span class="num" aria-hidden="true">9</span><span class="step-text"><strong>AI UHD 끄기</strong> → 720p·30fps·광학 흐름 끄기</span></li>
+    <li><span class="num" aria-hidden="true">10</span><span class="step-text"><strong>편집 화면 익히기</strong> → 타임라인·두 손가락 확대·기준선·선택·해제·실행 취소</span></li>
+    <li><span class="num" aria-hidden="true">11</span><span class="step-text"><strong>클립을 이야기 순서대로 배열</strong> → 길게 누른 채 원하는 위치로 드래그</span></li>
+    <li><span class="num" aria-hidden="true">12</span><span class="step-text"><strong>컷 편집</strong>: 기준선 → 클립 선택 → 분할 → 불필요한 조각 삭제<span class="step-note">앞뒤 손잡이로도 길이를 다듬고, 전체 흐름 재생</span></span></li>
+    <li><span class="num" aria-hidden="true">13</span><span class="step-text"><strong>필요한 장면을 더 촬영했다면 추가</strong> → 이야기 속 위치·길이 다시 조정</span></li>
+  </ol>
+</section>
+
+<section class="phase phase--edit" aria-labelledby="phase-edit">
+  <div class="phase-head"><span class="phase-num">03</span><h2 class="phase-title" id="phase-edit">전환·자막·음악 · 2차시 40분</h2><span class="phase-en">EDIT</span></div>
+  <ol start="14">
+    <li><span class="num" aria-hidden="true">14</span><span class="step-text"><strong>전환 효과</strong> → 클립 사이 하얀 네모 터치 → 효과·시간 조절</span></li>
+    <li><span class="num" aria-hidden="true">15</span><span class="step-text"><strong>첫 자막 꾸미기</strong> → 문구·글꼴·획·위치·표시 시간 맞추기</span></li>
+    <li><span class="num" aria-hidden="true">16</span><span class="step-text"><strong>자막 복제</strong> → 다음 장면으로 이동 → 문구·등장·종료 시간 변경</span></li>
+    <li><span class="num" aria-hidden="true">17</span><span class="step-text"><strong>[오디오]</strong> 메뉴에서 <strong>별도로 제공된 연습용 배경음악</strong> 추가<span class="step-note">기기 파일을 선택하는 경로는 강사의 실제 화면 안내를 따르고, 음악의 이용·공개 허용 범위 확인</span></span></li>
+    <li><span class="num" aria-hidden="true">18</span><span class="step-text"><strong>음악이 영상보다 길면</strong> 영상 끝에 맞춰 분할 → 뒷부분 삭제</span></li>
+    <li><span class="num" aria-hidden="true">19</span><span class="step-text"><strong>음악 볼륨·페이드 인/아웃</strong> 조절<span class="step-note">볼륨은 20~30 정도부터 듣고 조정. 페이드는 슬라이더로 자연스럽게 조절</span></span></li>
+    <li><span class="num" aria-hidden="true">20</span><span class="step-text"><strong>처음부터 끝까지 최종 재생</strong><span class="step-note">클립 순서·길이 / 추가 장면 위치 / 전환 / 자막 오타·표시 시간 / 음악 볼륨·페이드·길이 / 검은 화면·기본 엔딩 확인</span></span></li>
+  </ol>
+</section>
+
+<section class="phase phase--finish" aria-labelledby="phase-finish">
+  <div class="phase-head"><span class="phase-num">04</span><h2 class="phase-title" id="phase-finish">내보내기·제출</h2><span class="phase-en">FINISH</span></div>
+  <ol start="21">
+    <li><span class="num" aria-hidden="true">21</span><span class="step-text"><strong>출력 설정 재확인</strong> → 내보내기 → 100% 완료 대기<span class="step-note">AI UHD OFF → 720p·30fps → 광학 흐름 OFF</span></span></li>
+    <li><span class="num" aria-hidden="true">22</span><span class="step-text">갤러리에서 <strong>완성 MP4 재생 확인</strong> → 강사가 안내한 제출 규칙에 맞춰 파일명 변경</span></li>
+    <li><span class="num" aria-hidden="true">23</span><span class="step-text">Google Drive 결과물 제출 폴더 접속 → Google 로그인</span></li>
+    <li><span class="num" aria-hidden="true">24</span><span class="step-text"><strong>영상 업로드</strong> → 업로드 완료·파일 확인<span class="step-note">다른 사람 파일은 수정·삭제하지 않고, 제출 폴더 링크는 외부에 공유하지 않기</span></span></li>
+    <li><span class="num" aria-hidden="true">25</span><span class="step-text"><strong>작품 감상</strong> → 전하고 싶은 이야기와 잘 표현한 장면 나누기</span></li>
+  </ol>
+</section>
+
+<aside class="phase" aria-labelledby="optional-title">
+  <h2 class="phase-title" id="optional-title">선택·보충 활동</h2>
+  <p class="step-note">기본 실습을 마친 뒤 여유가 있으면 스티커나 화면 속 작은 화면(PIP/오버레이)을 추가해 보세요.</p>
+</aside>
+</main>
+</body>
+</html>
